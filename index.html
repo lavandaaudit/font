@@ -1,0 +1,831 @@
+<!doctype html>
+<html lang="uk">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>IBONARIUM — шрифт з андеграунду</title>
+<meta name="description" content="Ibonarium — висококонтрастна редакційна антиква з українською абеткою: 7 ваг + курсив, 1110 знаків, TTF, SIL OFL. Безкоштовне завантаження.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' fill='%230a0a10'/%3E%3Ctext x='32' y='46' font-family='Georgia,serif' font-size='42' font-weight='700' fill='%23ff6a2b' text-anchor='middle'%3EI%3C/text%3E%3C/svg%3E">
+<style>
+@font-face { font-family: 'Ibonarium'; src: url('fonts/Ibonarium-Light.ttf') format('truetype'); font-weight: 300; font-style: normal; font-display: swap; }
+@font-face { font-family: 'Ibonarium'; src: url('fonts/Ibonarium-Light-Italic.ttf') format('truetype'); font-weight: 300; font-style: italic; font-display: swap; }
+@font-face { font-family: 'Ibonarium'; src: url('fonts/Ibonarium-Regular.ttf') format('truetype'); font-weight: 400; font-style: normal; font-display: swap; }
+@font-face { font-family: 'Ibonarium'; src: url('fonts/Ibonarium-Regular-Italic.ttf') format('truetype'); font-weight: 400; font-style: italic; font-display: swap; }
+@font-face { font-family: 'Ibonarium'; src: url('fonts/Ibonarium-Medium.ttf') format('truetype'); font-weight: 500; font-style: normal; font-display: swap; }
+@font-face { font-family: 'Ibonarium'; src: url('fonts/Ibonarium-Medium-Italic.ttf') format('truetype'); font-weight: 500; font-style: italic; font-display: swap; }
+@font-face { font-family: 'Ibonarium'; src: url('fonts/Ibonarium-Semibold.ttf') format('truetype'); font-weight: 600; font-style: normal; font-display: swap; }
+@font-face { font-family: 'Ibonarium'; src: url('fonts/Ibonarium-Semibold-Italic.ttf') format('truetype'); font-weight: 600; font-style: italic; font-display: swap; }
+@font-face { font-family: 'Ibonarium'; src: url('fonts/Ibonarium-Bold.ttf') format('truetype'); font-weight: 700; font-style: normal; font-display: swap; }
+@font-face { font-family: 'Ibonarium'; src: url('fonts/Ibonarium-Bold-Italic.ttf') format('truetype'); font-weight: 700; font-style: italic; font-display: swap; }
+@font-face { font-family: 'Ibonarium'; src: url('fonts/Ibonarium-ExtraBold.ttf') format('truetype'); font-weight: 800; font-style: normal; font-display: swap; }
+@font-face { font-family: 'Ibonarium'; src: url('fonts/Ibonarium-ExtraBold-Italic.ttf') format('truetype'); font-weight: 800; font-style: italic; font-display: swap; }
+@font-face { font-family: 'Ibonarium'; src: url('fonts/Ibonarium-Black.ttf') format('truetype'); font-weight: 900; font-style: normal; font-display: swap; }
+@font-face { font-family: 'Ibonarium'; src: url('fonts/Ibonarium-Black-Italic.ttf') format('truetype'); font-weight: 900; font-style: italic; font-display: swap; }
+
+:root { --accent: #ff6a2b; }
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html { scroll-behavior: smooth; }
+body {
+  background: #0a0a10;
+  color: #f3efe6;
+  font-family: 'Ibonarium', 'Times New Roman', serif;
+  font-weight: 400;
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+::selection { background: var(--accent); color: #0a0a10; }
+::-webkit-scrollbar { width: 10px; }
+::-webkit-scrollbar-track { background: transparent; }
+::-webkit-scrollbar-thumb { background: rgba(243, 239, 230, 0.22); border-radius: 999px; }
+a:focus-visible, button:focus-visible, input:focus-visible, textarea:focus-visible {
+  outline: 2px solid var(--accent); outline-offset: 2px;
+}
+.wrap { max-width: 1240px; margin: 0 auto; padding: 0 28px; }
+
+/* ---------- шари: фон / зорі / контент ---------- */
+.site { position: relative; min-height: 100vh; }
+.bg-layer {
+  position: fixed; inset: 0; z-index: 0;
+  pointer-events: none;
+  transition: background 0.6s ease;
+}
+.bg-layer::before {
+  content: ''; position: absolute; inset: 0;
+  background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='180' height='180'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='2'/><feColorMatrix type='saturate' values='0'/></filter><rect width='100%25' height='100%25' filter='url(%23n)' opacity='0.5'/></svg>");
+  opacity: 0.07;
+  mix-blend-mode: overlay;
+}
+.bg-layer::after {
+  content: ''; position: absolute; inset: 0;
+  background: radial-gradient(120% 90% at 50% 8%, transparent 52%, rgba(0, 0, 0, 0.4) 100%);
+}
+.starfield { position: fixed; inset: 0; z-index: 1; pointer-events: none; }
+.content {
+  position: relative; z-index: 2;
+  color: var(--ink);
+  transition: color 0.6s ease;
+}
+
+/* ---------- шапка ---------- */
+header.top {
+  position: sticky; top: 0; z-index: 50;
+  background: color-mix(in srgb, var(--bgc) 72%, transparent);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  border-bottom: 1px solid var(--hair);
+  transition: border-color 0.6s ease;
+}
+.top-in { display: flex; align-items: center; justify-content: space-between; height: 64px; }
+.brand { font-weight: 700; font-size: 20px; letter-spacing: 0.08em; }
+.brand em { color: var(--accent); font-style: normal; }
+nav.mainnav { display: flex; gap: 26px; }
+nav.mainnav a {
+  color: var(--ink); text-decoration: none;
+  font-size: 13px; letter-spacing: 0.22em; text-transform: uppercase;
+  font-weight: 500;
+}
+nav.mainnav a:hover { color: var(--accent); }
+.top-cta {
+  border: 1px solid var(--ink); padding: 9px 18px; text-decoration: none;
+  font-size: 12px; letter-spacing: 0.2em; text-transform: uppercase; font-weight: 600;
+  color: var(--ink); transition: background .15s, color .15s, border-color .6s ease;
+}
+.top-cta:hover { background: var(--ink); color: var(--bgc); }
+
+/* ---------- hero ---------- */
+.hero { padding: 108px 0 84px; position: relative; }
+.hero .kicker {
+  display: flex; justify-content: space-between; align-items: baseline;
+  font-size: 13px; letter-spacing: 0.26em; text-transform: uppercase;
+  color: var(--soft); font-weight: 500; margin-bottom: 34px;
+}
+.hero .kicker b { color: var(--accent); font-weight: 600; }
+.h-title {
+  line-height: 0.92; font-size: clamp(58px, 12.5vw, 176px);
+  letter-spacing: 0.005em; user-select: none;
+}
+.h-title span { display: inline-block; }
+.h-phrase {
+  margin-top: 38px;
+  font-size: clamp(30px, 4.8vw, 62px);
+  font-weight: 300; line-height: 1.1;
+}
+.h-phrase em { font-weight: 300; }
+.h-phrase b { font-weight: 900; color: var(--accent); }
+.h-sub {
+  margin-top: 24px; max-width: 660px;
+  font-size: 17px; font-style: italic; color: var(--soft); line-height: 1.55;
+}
+.hero-actions { margin-top: 42px; display: flex; gap: 18px; flex-wrap: wrap; align-items: center; }
+.btn {
+  display: inline-block; padding: 16px 34px; text-decoration: none;
+  font-size: 14px; letter-spacing: 0.18em; text-transform: uppercase; font-weight: 600;
+  color: var(--ink);
+  border: 1px solid var(--ink); transition: background .15s, color .15s, border-color .6s ease;
+}
+.btn.solid { background: var(--ink); color: var(--bgc); }
+.btn.solid:hover { background: var(--accent); border-color: var(--accent); color: #14100b; }
+.btn.ghost:hover { background: var(--ink); color: var(--bgc); }
+.btn.accent { background: var(--accent); border-color: var(--accent); color: #14100b; }
+.btn.accent:hover { background: var(--ink); border-color: var(--ink); color: var(--bgc); }
+.hero-meta { font-size: 12px; letter-spacing: 0.14em; color: var(--soft); text-transform: uppercase; font-weight: 500; }
+.rgb-hint {
+  display: inline-flex; align-items: center; gap: 12px;
+  margin-top: 40px; padding: 11px 18px;
+  border: 1px dashed var(--hair); border-radius: 999px;
+  font-size: 12px; letter-spacing: 0.1em; text-transform: uppercase;
+  color: var(--soft); font-weight: 500;
+  transition: border-color 0.6s ease;
+}
+.rgb-hint .dot {
+  width: 9px; height: 9px; border-radius: 50%;
+  background: var(--accent); flex: 0 0 auto;
+  animation: pulse 2.4s ease-in-out infinite;
+}
+@keyframes pulse {
+  0%, 100% { transform: scale(1); opacity: 1; }
+  50% { transform: scale(1.6); opacity: 0.55; }
+}
+
+/* ---------- біжучий рядок ---------- */
+.marquee { overflow: hidden; border-block: 1px solid var(--hair); transition: border-color 0.6s ease; }
+.mq-track { display: flex; width: max-content; animation: mq 36s linear infinite; }
+.mq-track span {
+  white-space: nowrap; padding: 16px 0;
+  font-size: clamp(18px, 2.6vw, 30px); font-weight: 700;
+  letter-spacing: 0.08em; text-transform: uppercase;
+  color: var(--soft);
+}
+@keyframes mq { to { transform: translateX(-50%); } }
+
+/* ---------- секції ---------- */
+section.block { padding: 92px 0; border-bottom: 1px solid var(--hair); transition: border-color 0.6s ease; }
+.sec-head { display: flex; align-items: baseline; gap: 22px; margin-bottom: 48px; }
+.sec-num { font-size: 15px; color: var(--accent); font-weight: 700; letter-spacing: 0.1em; }
+.sec-title { font-size: clamp(30px, 4vw, 46px); font-weight: 900; text-transform: uppercase; letter-spacing: 0.02em; }
+.sec-note {
+  margin-left: auto; font-size: 13px; color: var(--soft);
+  letter-spacing: 0.18em; text-transform: uppercase; font-weight: 500; text-align: right;
+}
+
+/* легенда */
+.legend-grid { display: grid; grid-template-columns: 1.5fr 1fr; gap: 56px; }
+.legend-text p { font-size: 18.5px; line-height: 1.72; margin-bottom: 20px; }
+.legend-text p:first-of-type::first-letter {
+  font-size: 76px; font-weight: 900; float: left; line-height: 0.82;
+  padding: 8px 14px 0 0; color: var(--accent);
+}
+.legend-text .motto { font-weight: 700; font-size: 21px; }
+.legend-text .motto em { color: var(--accent); font-style: normal; }
+.spec-table { border-top: 1px solid var(--hair); }
+.spec-table .row {
+  display: flex; justify-content: space-between; gap: 20px;
+  padding: 15px 4px; border-bottom: 1px solid var(--hair);
+  font-size: 15.5px;
+}
+.spec-table .row b { font-weight: 700; white-space: nowrap; }
+.spec-table .row span { color: var(--soft); text-align: right; }
+
+/* гарнітури */
+.weight-row {
+  display: flex; align-items: center; gap: 26px;
+  padding: 17px 0; border-bottom: 1px solid var(--hair);
+  transition: background .2s, border-color 0.6s ease;
+}
+.weight-row:first-of-type { border-top: 1px solid var(--hair); }
+.weight-row:hover { background: var(--panel); }
+.w-sample {
+  font-size: clamp(28px, 3.6vw, 44px); line-height: 1.05;
+  white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+}
+.w-tag {
+  margin-left: auto; font-size: 12px; letter-spacing: 0.2em;
+  text-transform: uppercase; color: var(--soft); font-weight: 500; white-space: nowrap;
+}
+.w-dl {
+  color: var(--ink); text-decoration: none; font-size: 12px; letter-spacing: 0.18em;
+  text-transform: uppercase; font-weight: 600; border: 1px solid var(--hair);
+  padding: 9px 14px; white-space: nowrap; transition: background .15s, color .15s, border-color .6s ease;
+}
+.w-dl:hover { background: var(--ink); color: var(--bgc); border-color: var(--ink); }
+
+/* таблиця знаків */
+.glyph-grid {
+  display: grid; grid-template-columns: repeat(auto-fill, minmax(64px, 1fr));
+  border-top: 1px solid var(--hair); border-left: 1px solid var(--hair);
+}
+.glyph-cell {
+  border-right: 1px solid var(--hair); border-bottom: 1px solid var(--hair);
+  aspect-ratio: 1; display: flex; align-items: center; justify-content: center;
+  font-size: 30px; position: relative; transition: background .15s, border-color 0.6s ease;
+}
+.glyph-cell:hover { background: var(--panel); }
+.glyph-cell:hover::after {
+  content: attr(data-cp); position: absolute; bottom: 3px; right: 5px;
+  font-size: 9px; color: var(--soft); letter-spacing: 0.05em;
+}
+
+/* пісочниця */
+.playground { border: 1px solid var(--hair); background: var(--panel); transition: border-color 0.6s ease; }
+.pg-toolbar {
+  display: flex; flex-wrap: wrap; gap: 10px; align-items: center;
+  padding: 16px 20px; border-bottom: 1px solid var(--hair);
+}
+.pg-btn {
+  font-family: inherit; font-size: 12.5px; letter-spacing: 0.12em; text-transform: uppercase;
+  font-weight: 600; border: 1px solid var(--hair); background: transparent; color: var(--ink);
+  padding: 8px 14px; cursor: pointer; transition: background .15s, color .15s, border-color .6s ease;
+}
+.pg-btn:hover { background: color-mix(in srgb, var(--ink) 10%, transparent); }
+.pg-btn.active { background: var(--ink); color: var(--bgc); border-color: var(--ink); }
+.pg-btn.active.it { background: var(--accent); border-color: var(--accent); color: #14100b; }
+.pg-size {
+  margin-left: auto; display: flex; align-items: center; gap: 12px;
+  font-size: 13px; color: var(--soft); font-weight: 500;
+}
+.pg-size input[type=range] { accent-color: var(--accent); width: 150px; }
+.pg-canvas { padding: 34px 30px 44px; min-height: 260px; }
+.pg-text {
+  width: 100%; border: 0; outline: 0; background: transparent; resize: vertical;
+  color: var(--ink); line-height: 1.25; min-height: 150px;
+  font-family: 'Ibonarium', serif; caret-color: var(--accent);
+}
+.pg-note {
+  padding: 12px 20px; border-top: 1px solid var(--hair);
+  font-size: 13px; color: var(--soft); font-style: italic;
+}
+
+/* завантаження */
+.dl-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 26px; margin-top: 8px; }
+.dl-card {
+  border: 1px solid var(--hair); padding: 26px; display: flex; flex-direction: column;
+  gap: 12px; background: var(--panel); transition: border-color 0.6s ease;
+}
+.dl-card h3 { font-size: 19px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.06em; }
+.dl-card p { font-size: 14.5px; line-height: 1.55; color: var(--soft); flex: 1; }
+.dl-card .btn { text-align: center; padding: 12px 20px; font-size: 12.5px; }
+.dl-zip {
+  margin-top: 40px; background: var(--accent); color: #14100b;
+  display: flex; align-items: center; justify-content: space-between; gap: 24px;
+  padding: 30px 36px; flex-wrap: wrap;
+}
+.dl-zip .zt { font-size: clamp(22px, 3vw, 34px); font-weight: 900; text-transform: uppercase; letter-spacing: 0.03em; }
+.dl-zip .zs { font-size: 14px; opacity: 0.8; margin-top: 6px; }
+.dl-zip a.btn { border-color: #14100b; color: #14100b; background: transparent; }
+.dl-zip a.btn:hover { background: #14100b; color: var(--accent); }
+
+/* футер */
+footer.bottom { padding: 72px 0 120px; }
+.foot-in { display: flex; justify-content: space-between; gap: 20px; flex-wrap: wrap; align-items: baseline; }
+.foot-in .big { font-size: clamp(26px, 4vw, 44px); font-weight: 300; letter-spacing: 0.04em; }
+.foot-in .big b { font-weight: 900; }
+.foot-in .small { font-size: 12px; letter-spacing: 0.18em; text-transform: uppercase; color: var(--soft); font-weight: 500; }
+
+/* ---------- HUD: поточний колір фону ---------- */
+.hud {
+  position: fixed; right: 16px; bottom: 16px; z-index: 60;
+  display: flex; align-items: center; gap: 12px;
+  padding: 10px 14px; border-radius: 999px;
+  border: 1px solid var(--hair);
+  background: color-mix(in srgb, var(--bgc) 74%, transparent);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  font-size: 11px; letter-spacing: 0.14em; text-transform: uppercase;
+  transition: border-color 0.6s ease;
+}
+.hud-swatch { width: 16px; height: 16px; border-radius: 50%; border: 1px solid var(--hair); flex: 0 0 auto; }
+.hud-hex { font-weight: 700; letter-spacing: 0.08em; }
+.hud-label { color: var(--soft); }
+.hud-reset {
+  font-family: inherit; font-size: 10px; letter-spacing: 0.14em; text-transform: uppercase;
+  background: transparent; border: 1px solid var(--hair); color: var(--ink);
+  border-radius: 999px; padding: 6px 12px; cursor: pointer;
+  transition: background .15s, color .15s, border-color .6s ease;
+}
+.hud-reset:hover { background: var(--ink); color: var(--bgc); border-color: var(--ink); }
+
+/* ---------- поява при скролі ---------- */
+.rv { opacity: 0; transform: translateY(26px); transition: opacity 0.8s ease, transform 0.8s ease; }
+.rv.vis { opacity: 1; transform: none; }
+
+@media (max-width: 900px) {
+  .legend-grid { grid-template-columns: 1fr; gap: 40px; }
+  nav.mainnav { display: none; }
+  .dl-grid { grid-template-columns: 1fr; }
+  .hero { padding: 76px 0 64px; }
+  section.block { padding: 68px 0; }
+  .hud { right: 10px; bottom: 10px; gap: 9px; padding: 8px 12px; }
+  .hud-label { display: none; }
+  .sec-note { display: none; }
+}
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  .mq-track { animation: none; }
+  .rgb-hint .dot { animation: none; }
+  .rv { opacity: 1; transform: none; transition: none; }
+}
+</style>
+</head>
+<body>
+<div class="site" id="site">
+  <div class="bg-layer" id="bg"></div>
+  <canvas class="starfield" id="stars" aria-hidden="true"></canvas>
+
+  <div class="content" id="content">
+    <header class="top">
+      <div class="wrap top-in">
+        <div class="brand">IBONARIUM<em>&reg;</em></div>
+        <nav class="mainnav">
+          <a href="#legenda">Легенда</a>
+          <a href="#vagy">Гарнітури</a>
+          <a href="#znaky">Знаки</a>
+          <a href="#pischok">Пісочниця</a>
+        </nav>
+        <a class="top-cta" href="#get">Завантажити</a>
+      </div>
+    </header>
+
+    <section class="hero">
+      <div class="wrap">
+        <div class="kicker">
+          <span>Ukrainian Typeface — <b>2026</b></span>
+          <span>7 ваг · курсив · 1 110 знаків</span>
+        </div>
+        <h1 class="h-title" aria-label="IBONARIUM"><span style="font-weight:300">I</span><span style="font-weight:400">B</span><span style="font-weight:500">O</span><span style="font-weight:600">N</span><span style="font-weight:700">A</span><span style="font-weight:800">R</span><span style="font-weight:900">I</span><span style="font-weight:400">U</span><span style="font-weight:300">M</span></h1>
+        <p class="h-phrase"><em>Місто має пам'ять.</em> <b>Прямо з андеграунду.</b></p>
+        <p class="h-sub">
+          Висококонтрастна редакційна антиква: волосяні горизонталі,
+          товсті вертикалі, пласкі засічки. Повна українська абетка
+          з Ґ, Є, І, Ї — для постерів, книжок і веб-редакції.
+        </p>
+        <div class="hero-actions">
+          <a class="btn accent" href="#get">Завантажити сімейство</a>
+          <a class="btn ghost" href="#pischok">Спробувати в пісочниці</a>
+          <span class="hero-meta">14 &times; TTF · SIL OFL — безкоштовно</span>
+        </div>
+        <div class="rgb-hint">
+          <span class="dot"></span>
+          Клікни будь-де — фон гуляє по RGB: одразу видно, як шрифт тримається на різних кольорах
+        </div>
+      </div>
+    </section>
+
+    <div class="marquee" aria-hidden="true">
+      <div class="mq-track">
+        <span id="mq1"></span>
+        <span id="mq2"></span>
+      </div>
+    </div>
+
+    <section class="block" id="legenda">
+      <div class="wrap">
+        <div class="sec-head rv">
+          <span class="sec-num">01</span>
+          <h2 class="sec-title">Легенда</h2>
+          <span class="sec-note">походження гарнітури</span>
+        </div>
+        <div class="legend-grid">
+          <div class="legend-text rv">
+            <p>
+              IBONARIUM народився з естетики підпільного друку:
+              самвидавних сторінок, які переписували вночі, машинописних
+              листів під копірку і плакатів на стінах спальних районів.
+              Його контраст — це контраст того часу: тонка лінія надії
+              на товстому штриху буденності.
+            </p>
+            <p>
+              Геометрія знаків строго вертикальна, засічки пласкі, а
+              помаранчевий акцент — колір міських комунікацій і нічних
+              вивісок. Технічно сімейство побудоване на базі відкритої
+              антикви Playfair (SIL OFL, повний текст — у LICENSE.txt):
+              ми зафіксували дисплейний оптичний розмір — звідси
+              характерний волосяний контраст — і зібрали власний склад
+              ваг, курсивів та українських знаків.
+            </p>
+            <p class="motto">
+              Шрифт — це голос міста. <em>А голос з підпілля не заглушити.</em>
+            </p>
+          </div>
+          <div class="spec-table rv">
+            <div class="row"><b>Назва</b><span>Ibonarium / IBONARIUM</span></div>
+            <div class="row"><b>Клас</b><span>редакційна антиква (дідона)</span></div>
+            <div class="row"><b>Стилів</b><span>14 (7 ваг &times; прямий/курсив)</span></div>
+            <div class="row"><b>Знаків</b><span>1 110 на стиль</span></div>
+            <div class="row"><b>Мови</b><span>українська · латиниця</span></div>
+            <div class="row"><b>Особливості</b><span>Ґ Є І Ї · &#8372; · &#8470; · «» · апостроф &rsquo;</span></div>
+            <div class="row"><b>Формат</b><span>TTF (TrueType), UPM 1240</span></div>
+            <div class="row"><b>Ліцензія</b><span>SIL OFL 1.1 — будь-яке використання</span></div>
+            <div class="row"><b>База</b><span>Playfair (OFL) — інстансовано й адаптовано</span></div>
+            <div class="row"><b>Рік</b><span>2026 — v1.0</span></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="block" id="vagy">
+      <div class="wrap">
+        <div class="sec-head rv">
+          <span class="sec-num">02</span>
+          <h2 class="sec-title">Гарнітури</h2>
+          <span class="sec-note">Light → Black + курсив</span>
+        </div>
+        <div class="rv" id="weights"></div>
+      </div>
+    </section>
+
+    <section class="block" id="znaky">
+      <div class="wrap">
+        <div class="sec-head rv">
+          <span class="sec-num">03</span>
+          <h2 class="sec-title">Таблиця знаків</h2>
+          <span class="sec-note">наведіть на знак — побачите код</span>
+        </div>
+        <div class="glyph-grid rv" id="glyphs"></div>
+      </div>
+    </section>
+
+    <section class="block" id="pischok">
+      <div class="wrap">
+        <div class="sec-head rv">
+          <span class="sec-num">04</span>
+          <h2 class="sec-title">Пісочниця</h2>
+          <span class="sec-note">живий набір вашим текстом</span>
+        </div>
+        <div class="rv">
+          <div class="playground">
+            <div class="pg-toolbar" id="pgToolbar">
+              <button class="pg-btn" data-w="300" style="font-weight:300">Light</button>
+              <button class="pg-btn active" data-w="400" style="font-weight:400">Regular</button>
+              <button class="pg-btn" data-w="500" style="font-weight:500">Medium</button>
+              <button class="pg-btn" data-w="600" style="font-weight:600">Semibold</button>
+              <button class="pg-btn" data-w="700" style="font-weight:700">Bold</button>
+              <button class="pg-btn" data-w="800" style="font-weight:800">ExtraBold</button>
+              <button class="pg-btn" data-w="900" style="font-weight:900">Black</button>
+              <button class="pg-btn it" id="pgItalic">Italic</button>
+              <label class="pg-size">
+                Розмір
+                <input type="range" id="pgSize" min="20" max="120" value="44">
+                <span id="pgSizeVal">44px</span>
+              </label>
+            </div>
+            <div class="pg-canvas">
+              <textarea class="pg-text" id="pgText" spellcheck="false">Місто має пам'ять. Голос з підпілля — у світло.</textarea>
+            </div>
+            <div class="pg-note">
+              Пишіть будь-що — понад 1 100 знаків сімейства вже тут: Ґ, Є, І, Ї, апостроф,
+              &#8372;, &#8470;, лапки й тире.
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="block" id="get">
+      <div class="wrap">
+        <div class="sec-head rv">
+          <span class="sec-num">05</span>
+          <h2 class="sec-title">Завантаження</h2>
+          <span class="sec-note">встановлення за хвилину</span>
+        </div>
+        <div class="dl-grid rv">
+          <div class="dl-card">
+            <h3>Windows</h3>
+            <p>
+              Подвійний клік по файлу .ttf — і кнопка «Встановити». Для всіх
+              користувачів: права кнопка → «Встановити для всіх». Перезапустіть
+              Word чи Figma — сімейство з'явиться у списку.
+            </p>
+            <a class="btn solid" href="fonts/Ibonarium-Regular.ttf" download>Ibonarium-Regular.ttf</a>
+          </div>
+          <div class="dl-card">
+            <h3>macOS</h3>
+            <p>
+              Подвійний клік відкриє «Книгу шрифтів» — натисніть
+              «Встановити». Або просто перетягніть усі файли у вікно Книги
+              шрифтів.
+            </p>
+            <a class="btn solid" href="fonts/Ibonarium-Bold.ttf" download>Ibonarium-Bold.ttf</a>
+          </div>
+          <div class="dl-card">
+            <h3>Linux / Веб</h3>
+            <p>
+              Скопіюйте .ttf у ~/.local/share/fonts і виконайте fc-cache -f.
+              Для сайту — @font-face з цих же файлів: ваги 300…900 + italic.
+            </p>
+            <a class="btn solid" href="fonts/Ibonarium-Medium.ttf" download>Ibonarium-Medium.ttf</a>
+          </div>
+        </div>
+        <div class="dl-zip rv">
+          <div>
+            <div class="zt">Ibonarium — повне сімейство</div>
+            <div class="zs">
+              14 &times; TTF (Light→Black + курсиви) · README · ліцензія OFL ·
+              зразки-постери · v1.0
+            </div>
+          </div>
+          <a class="btn" href="downloads/Ibonarium_Font_v1.zip" download>Завантажити ZIP</a>
+        </div>
+      </div>
+    </section>
+
+    <footer class="bottom">
+      <div class="wrap foot-in">
+        <div class="big">
+          Надруковано під землею. <b>Прочитано над землею.</b>
+        </div>
+        <div class="small">IBONARIUM · TYPEFACE SYSTEM · 2026</div>
+      </div>
+    </footer>
+
+    <div class="hud" data-noclick>
+      <span class="hud-swatch" id="hudSwatch"></span>
+      <span class="hud-hex" id="hudHex">#0A0A10</span>
+      <span class="hud-label" id="hudLabel">клік — RGB</span>
+      <button class="hud-reset" id="hudReset">скинути</button>
+    </div>
+  </div>
+</div>
+
+<script>
+(function () {
+  "use strict";
+
+  /* ---------- тема: клік = хода по RGB ---------- */
+  var site = document.getElementById("site");
+  var bg = document.getElementById("bg");
+  var content = document.getElementById("content");
+  var hudSwatch = document.getElementById("hudSwatch");
+  var hudHex = document.getElementById("hudHex");
+  var hudLabel = document.getElementById("hudLabel");
+  var hudReset = document.getElementById("hudReset");
+  var starsIsDark = true;
+  var idx = 0;
+
+  function hslToHex(h, s, l) {
+    s /= 100; l /= 100;
+    var k = function (n) { return (n + h / 30) % 12; };
+    var a = s * Math.min(l, 1 - l);
+    var f = function (n) {
+      return l - a * Math.max(-1, Math.min(k(n) - 3, Math.min(9 - k(n), 1)));
+    };
+    var to = function (x) {
+      return Math.round(255 * x).toString(16).padStart(2, "0");
+    };
+    return "#" + to(f(0)) + to(f(8)) + to(f(4)).toUpperCase();
+  }
+
+  function themeFor(i) {
+    if (i <= 0) {
+      return {
+        bg: "#0a0a10", isDark: true, hex: "#0A0A10",
+        vars: {
+          "--ink": "#f3efe6",
+          "--soft": "rgba(243,239,230,0.6)",
+          "--hair": "rgba(243,239,230,0.15)",
+          "--panel": "rgba(255,255,255,0.045)"
+        }
+      };
+    }
+    var k = i - 1;
+    var hue = (k * 47) % 360;
+    var isDark = k % 2 === 0;
+    var s = isDark ? 52 : 82;
+    var l = isDark ? 9 : 56;
+    return {
+      bg: "hsl(" + hue + " " + s + "% " + l + "%)",
+      isDark: isDark,
+      hex: hslToHex(hue, s, l).toUpperCase(),
+      vars: isDark
+        ? {
+            "--ink": "#f3efe6",
+            "--soft": "rgba(243,239,230,0.6)",
+            "--hair": "rgba(243,239,230,0.15)",
+            "--panel": "rgba(255,255,255,0.045)"
+          }
+        : {
+            "--ink": "#0f0e13",
+            "--soft": "rgba(15,14,19,0.68)",
+            "--hair": "rgba(15,14,19,0.24)",
+            "--panel": "rgba(255,255,255,0.26)"
+          }
+    };
+  }
+
+  function applyTheme() {
+    var t = themeFor(idx);
+    bg.style.background = t.bg;
+    content.style.setProperty("--bgc", t.bg);
+    Object.keys(t.vars).forEach(function (k) { content.style.setProperty(k, t.vars[k]); });
+    hudSwatch.style.background = t.bg;
+    hudHex.textContent = t.hex;
+    hudLabel.textContent = idx === 0 ? "клік — RGB" : "клік — далі";
+    starsIsDark = t.isDark;
+  }
+
+  site.addEventListener("click", function (e) {
+    if (e.target.closest("a, button, input, textarea, select, label, [data-noclick]")) return;
+    idx += 1;
+    applyTheme();
+  });
+  hudReset.addEventListener("click", function () { idx = 0; applyTheme(); });
+  applyTheme();
+
+  /* ---------- біжучий рядок ---------- */
+  var MQ_LINE = "IBONARIUM · МІСТО МАЄ ПАМ'ЯТЬ · ПРЯМО З АНДЕГРАУНДУ · 7 ВАГ + КУРСИВ · ";
+  document.getElementById("mq1").textContent = MQ_LINE.repeat(3);
+  document.getElementById("mq2").textContent = MQ_LINE.repeat(3);
+
+  /* ---------- зорі: повільний дрейф + мерехтіння ---------- */
+  var canvas = document.getElementById("stars");
+  var ctx = canvas.getContext("2d");
+  var DPR = Math.min(window.devicePixelRatio || 1, 2);
+  var reduced = window.matchMedia &&
+    window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  var w = 0, h = 0, raf = 0;
+  var stars = [];
+  var N = 150;
+
+  function resize() {
+    w = window.innerWidth;
+    h = window.innerHeight;
+    canvas.width = Math.round(w * DPR);
+    canvas.height = Math.round(h * DPR);
+    canvas.style.width = w + "px";
+    canvas.style.height = h + "px";
+    ctx.setTransform(DPR, 0, 0, DPR, 0, 0);
+  }
+
+  function seed() {
+    stars = [];
+    for (var i = 0; i < N; i++) {
+      stars.push({
+        x: Math.random(),
+        y: Math.random(),
+        r: 0.4 + Math.random() * 1.3,
+        a: 0.2 + Math.random() * 0.6,
+        ph: Math.random() * Math.PI * 2,
+        sp: 0.0004 + Math.random() * 0.0011,   /* період мерехтіння ~6–16 с */
+        vy: 0.0025 + Math.random() * 0.006,    /* частка висоти за секунду */
+        vx: (Math.random() - 0.5) * 0.0035
+      });
+    }
+  }
+
+  resize();
+  seed();
+  window.addEventListener("resize", resize);
+
+  var last = performance.now();
+  var shot = null;
+  var nextShot = 7000 + Math.random() * 9000;
+
+  function frame(t) {
+    var dt = Math.min(t - last, 60);
+    last = t;
+    ctx.clearRect(0, 0, w, h);
+
+    var isDark = starsIsDark;
+    var col = isDark ? "235,232,245" : "18,16,28";
+    var amul = isDark ? 1 : 0.32;
+    var speedMul = reduced ? 0 : 1;
+
+    for (var i = 0; i < stars.length; i++) {
+      var s = stars[i];
+      s.y += ((s.vy * dt) / 1000) * speedMul;
+      s.x += ((s.vx * dt) / 1000) * speedMul;
+      if (s.y > 1.02) { s.y = -0.02; s.x = Math.random(); }
+      if (s.x > 1.02) s.x = -0.02;
+      if (s.x < -0.02) s.x = 1.02;
+      var tw = reduced ? 0.8 : 0.55 + 0.45 * Math.sin(t * s.sp + s.ph);
+      ctx.beginPath();
+      ctx.arc(s.x * w, s.y * h, s.r, 0, 6.2832);
+      ctx.fillStyle = "rgba(" + col + "," + (s.a * tw * amul).toFixed(3) + ")";
+      ctx.fill();
+    }
+
+    /* рідка повільна «падаюча зоря» */
+    if (!reduced) {
+      nextShot -= dt;
+      if (!shot && nextShot <= 0) {
+        shot = { x: 0.12 + Math.random() * 0.55, y: Math.random() * 0.22, life: 0 };
+      }
+      if (shot) {
+        shot.life += dt;
+        var p = shot.life / 1800;
+        if (p >= 1) {
+          shot = null;
+          nextShot = 10000 + Math.random() * 12000;
+        } else {
+          var ease = Math.sin(p * Math.PI);
+          var cx = shot.x * w + p * w * 0.2;
+          var cy = shot.y * h + p * h * 0.15;
+          var gx = cx - 52, gy = cy - 38;
+          var grad = ctx.createLinearGradient(gx, gy, cx, cy);
+          grad.addColorStop(0, "rgba(" + col + ",0)");
+          grad.addColorStop(1, "rgba(" + col + "," + (0.55 * ease * amul).toFixed(3) + ")");
+          ctx.strokeStyle = grad;
+          ctx.lineWidth = 1.1;
+          ctx.beginPath();
+          ctx.moveTo(gx, gy);
+          ctx.lineTo(cx, cy);
+          ctx.stroke();
+        }
+      }
+    }
+
+    raf = requestAnimationFrame(frame);
+  }
+  raf = requestAnimationFrame(frame);
+
+  /* ---------- гарнітури: водоспад ваг ---------- */
+  var WEIGHTS = [
+    ["Light", 300, "поетичні заголовки"],
+    ["Regular", 400, "основний набір"],
+    ["Medium", 500, "виділення у тексті"],
+    ["Semibold", 600, "підзаголовки"],
+    ["Bold", 700, "плакатні акценти"],
+    ["ExtraBold", 800, "сильні акценти"],
+    ["Black", 900, "брутальні форми"]
+  ];
+  var weightsBox = document.getElementById("weights");
+  WEIGHTS.forEach(function (item) {
+    var name = item[0], wgt = item[1], note = item[2];
+    var row = document.createElement("div");
+    row.className = "weight-row";
+    row.innerHTML =
+      '<div class="w-sample" style="font-weight:' + wgt + '">Місто має пам\'ять</div>' +
+      '<span class="w-tag">' + name + ' — ' + note + '</span>' +
+      '<a class="w-dl" href="fonts/Ibonarium-' + name + '.ttf" download>TTF ↓</a>';
+    weightsBox.appendChild(row);
+  });
+  var itRow = document.createElement("div");
+  itRow.className = "weight-row";
+  itRow.innerHTML =
+    '<div class="w-sample" style="font-style:italic;font-weight:400">Місто має пам\'ять</div>' +
+    '<span class="w-tag">Italic — справжній курсивний рисунок</span>' +
+    '<a class="w-dl" href="fonts/Ibonarium-Regular-Italic.ttf" download>TTF ↓</a>';
+  weightsBox.appendChild(itRow);
+
+  /* ---------- таблиця знаків ---------- */
+  var CYR_CAPS = "АБВГҐДЕЄЖЗИІЇЙКЛМНОПРСТУФХЦЧШЩЬЮЯ".split("");
+  var CYR_LOW = "абвгґдеєжзиіїйклмнопрстуфхцчшщьюя".split("");
+  var LATIN = "ABCDEFGHIJKLMNOPQRSTUVWXYZ".split("");
+  var DIGITS = "0123456789".split("");
+  var PUNCT = "№₴«»„“”.,:;!?()-–—…/*@&#%+=·".split("");
+  var glyphsBox = document.getElementById("glyphs");
+  [].concat(CYR_CAPS, CYR_LOW, LATIN, DIGITS, PUNCT).forEach(function (ch) {
+    var cell = document.createElement("div");
+    cell.className = "glyph-cell";
+    cell.setAttribute("data-cp", "U+" + ch.codePointAt(0).toString(16).toUpperCase());
+    cell.textContent = ch;
+    glyphsBox.appendChild(cell);
+  });
+
+  /* ---------- пісочниця ---------- */
+  var pgText = document.getElementById("pgText");
+  var pgSize = document.getElementById("pgSize");
+  var pgSizeVal = document.getElementById("pgSizeVal");
+  var pgItalic = document.getElementById("pgItalic");
+  var weight = 400, italic = false, size = 44;
+
+  function pgApply() {
+    pgText.style.fontWeight = weight;
+    pgText.style.fontStyle = italic ? "italic" : "normal";
+    pgText.style.fontSize = size + "px";
+  }
+  document.querySelectorAll("#pgToolbar .pg-btn[data-w]").forEach(function (b) {
+    b.addEventListener("click", function () {
+      weight = +b.getAttribute("data-w");
+      italic = false;
+      document.querySelectorAll("#pgToolbar .pg-btn").forEach(function (x) {
+        x.classList.toggle("active", x === b);
+      });
+      pgApply();
+    });
+  });
+  pgItalic.addEventListener("click", function () {
+    italic = !italic;
+    pgItalic.classList.toggle("active", italic);
+    pgApply();
+  });
+  pgSize.addEventListener("input", function () {
+    size = +pgSize.value;
+    pgSizeVal.textContent = size + "px";
+    pgApply();
+  });
+  pgApply();
+
+  /* ---------- поява при скролі ---------- */
+  var io = new IntersectionObserver(function (entries) {
+    entries.forEach(function (en) {
+      if (en.isIntersecting) {
+        en.target.classList.add("vis");
+        io.unobserve(en.target);
+      }
+    });
+  }, { threshold: 0.12 });
+  document.querySelectorAll(".rv").forEach(function (el) { io.observe(el); });
+})();
+</script>
+</body>
+</html>
