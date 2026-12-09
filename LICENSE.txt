@@ -1,4 +1,9 @@
-Copyright 2005 The Playfair Project Authors (https://github.com/googlefonts/Playfair)
+Copyright 2026 The Ibonarium Project Authors
+
+This Font Software is a Modified Version of Playfair Display,
+Copyright 2005 The Playfair Project Authors
+(https://github.com/googlefonts/Playfair), itself licensed under the
+SIL Open Font License, Version 1.1.
 
 This Font Software is licensed under the SIL Open Font License, Version 1.1.
 This license is copied below, and is also available with a FAQ at:
