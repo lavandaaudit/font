@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>IBONARIUM — шрифт з андеграунду</title>
-<meta name="description" content="Ibonarium — висококонтрастна редакційна антиква з українською абеткою: 7 ваг, курсив, альтернативні форми й лігатури. Власна розробка, TTF. Безкоштовне завантаження.">
+<meta name="description" content="Ibonarium — висококонтрастна редакційна антиква з українською абеткою: 8 ваг + курсив, 194 символи. Власна розробка, TTF. Безкоштовне завантаження.">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' fill='%230a0a10'/%3E%3Ctext x='32' y='46' font-family='Georgia,serif' font-size='42' font-weight='700' fill='%23ff6a2b' text-anchor='middle'%3EI%3C/text%3E%3C/svg%3E">
 <style>
 @font-face { font-family: 'Ibonarium'; src: url('fonts/Ibonarium-Thin.ttf') format('truetype'); font-weight: 100; font-style: normal; font-display: swap; }
@@ -318,7 +318,7 @@ footer.bottom { padding: 72px 0 120px; }
   .hud-label { display: none; }
   .sec-note { display: none; }
 }
-/* фічери: альтернативні форми (ss01) */
+/* стиль: прямий/курсивний */
 .feat-box { border: 1px solid var(--hair); background: var(--panel); transition: border-color 0.6s ease; }
 .feat-toolbar {
   display: flex; flex-wrap: wrap; gap: 14px; align-items: center;
@@ -329,8 +329,8 @@ footer.bottom { padding: 72px 0 120px; }
   font-size: clamp(28px, 4.6vw, 54px); line-height: 1.25;
   word-break: break-word;
 }
-.feat-sample .ss01 { font-feature-settings: 'ss01' 0; }
-.feat-sample.on .ss01 { font-feature-settings: 'ss01' 1; }
+.feat-sample span { font-style: normal; transition: none; }
+.feat-sample.on span { font-style: italic; }
 .feat-note {
   padding: 12px 20px; border-top: 1px solid var(--hair);
   font-size: 13px; color: var(--soft); font-style: italic;
@@ -357,7 +357,7 @@ footer.bottom { padding: 72px 0 120px; }
           <a href="#legenda">Легенда</a>
           <a href="#vagy">Гарнітури</a>
           <a href="#znaky">Знаки</a>
-          <a href="#feats">Фічери</a>
+          <a href="#feats">Курсив</a>
           <a href="#pischok">Пісочниця</a>
         </nav>
         <a class="top-cta" href="#get">Завантажити</a>
@@ -368,7 +368,7 @@ footer.bottom { padding: 72px 0 120px; }
       <div class="wrap">
         <div class="kicker">
           <span>Ukrainian Typeface — <b>2026</b></span>
-          <span>7 ваг · курсив · альтернативи · лігатури</span>
+          <span>8 ваг · курсив · 194 символи · UPM 1000</span>
         </div>
         <h1 class="h-title" aria-label="IBONARIUM"><span style="font-weight:300">I</span><span style="font-weight:400">B</span><span style="font-weight:500">O</span><span style="font-weight:600">N</span><span style="font-weight:700">A</span><span style="font-weight:800">R</span><span style="font-weight:900">I</span><span style="font-weight:400">U</span><span style="font-weight:300">M</span></h1>
         <p class="h-phrase"><em>Місто має пам'ять.</em> <b>Прямо з андеграунду.</b></p>
@@ -380,7 +380,7 @@ footer.bottom { padding: 72px 0 120px; }
         <div class="hero-actions">
           <a class="btn accent" href="#get">Завантажити сімейство</a>
           <a class="btn ghost" href="#pischok">Спробувати в пісочниці</a>
-          <span class="hero-meta">14 &times; TTF · власна розробка — безкоштовно</span>
+          <span class="hero-meta">16 &times; TTF · власна розробка — безкоштовно</span>
         </div>
         <div class="rgb-hint">
           <span class="dot"></span>
@@ -417,8 +417,8 @@ footer.bottom { padding: 72px 0 120px; }
               помаранчевий акцент — колір міських комунікацій і нічних
               вивісок. Сімейство повністю власної розробки: кожен знак
               намальовано з нуля — звідси характерний волосяний контраст,
-              власний склад ваг, курсивів, альтернативних форм,
-              лігатур та українських знаків.
+              власний склад ваг, курсивів
+              та українських знаків.
             </p>
             <p class="motto">
               Шрифт — це голос міста. <em>А голос з підпілля не заглушити.</em>
@@ -427,13 +427,13 @@ footer.bottom { padding: 72px 0 120px; }
           <div class="spec-table rv">
             <div class="row"><b>Назва</b><span>Ibonarium / IBONARIUM</span></div>
             <div class="row"><b>Клас</b><span>редакційна антиква (дідона)</span></div>
-            <div class="row"><b>Стилів</b><span>14 (7 ваг &times; прямий/курсив)</span></div>
-            <div class="row"><b>Знаків</b><span>192 символи (213 знаків) на стиль</span></div>
+            <div class="row"><b>Стилів</b><span>16 (8 ваг &times; прямий/курсив)</span></div>
+            <div class="row"><b>Знаків</b><span>194 символи на стиль</span></div>
             <div class="row"><b>Мови</b><span>українська · латиниця</span></div>
             <div class="row"><b>Особливості</b><span>Ґ Є І Ї · &#8372; · &#8470; · «» · апостроф &rsquo;</span></div>
-            <div class="row"><b>Елементи</b><span>альтернативи ss01 · лігатури liga</span></div>
+            <div class="row"><b>Елементи</b><span>8 ваг · курсив · повна українська абетка</span></div>
             <div class="row"><b>Формат</b><span>TTF (TrueType), UPM 1000</span></div>
-            <div class="row"><b>Авторство</b><span>&copy; 2026 Ibonarium Project Authors</span></div>
+            <div class="row"><b>Авторство</b><span>&copy; 2026 Ibonarium — власна розробка</span></div>
             <div class="row"><b>Рік</b><span>2026 — v3.0</span></div>
           </div>
         </div>
@@ -466,21 +466,21 @@ footer.bottom { padding: 72px 0 120px; }
       <div class="wrap">
         <div class="sec-head rv">
           <span class="sec-num">04</span>
-          <h2 class="sec-title">Альтернативи і лігатури</h2>
-          <span class="sec-note">всі елементи гарнітури</span>
+          <h2 class="sec-title">Пряме і курсивне</h2>
+          <span class="sec-note">два рисунки кожної ваги</span>
         </div>
         <div class="rv">
           <div class="feat-box">
             <div class="feat-toolbar">
-              <button class="pg-btn" id="ssToggle">Альтернативи: вимкнено</button>
-              <span class="hero-meta">ss01 — А Д Ж К Я Г Є І Ї Й · liga — ff fi fl ffi ffl ch ck gi st ty</span>
+              <button class="pg-btn" id="itToggle">Курсив: вимкнено</button>
+              <span class="hero-meta">8 ваг &times; прямі й курсивні — 16 стилів</span>
             </div>
             <div class="feat-sample" id="featSample">
-              <span class="ss01">А Д Ж К Я Г Є І Ї Й — ff fi fl ffi ffl ch ck gi st ty</span>
+              <span>Місто має пам&rsquo;ять. Київ &mdash; 2026.</span>
             </div>
             <div class="feat-note">
-              Лігатури увімкнені завжди (liga). Альтернативні форми — фічера ss01:
-              натисніть кнопку, щоб порівняти обидва малюнки букв.
+              Курсив — нахил 11.5&deg; для кожної з семи ваг. Натисніть кнопку,
+              щоб порівняти прямий набір з курсивним.
             </div>
           </div>
         </div>
@@ -515,8 +515,8 @@ footer.bottom { padding: 72px 0 120px; }
               <textarea class="pg-text" id="pgText" spellcheck="false">Місто має пам'ять. Голос з підпілля — у світло.</textarea>
             </div>
             <div class="pg-note">
-              Пишіть будь-що — усі 192 символи сімейства вже тут: Ґ, Є, І, Ї, апостроф,
-              &#8372;, &#8470;, ‰, ≠, лапки й тире. Лігатури ff fi fl стосуються латиниці.
+              Пишіть будь-що — усі 194 символи сімейства вже тут: Ґ, Є, І, Ї, апостроф,
+              &#8372;, &#8470;, ‰, ≠, лапки «» „ “ ” ‹ › й тире.
             </div>
           </div>
         </div>
@@ -562,8 +562,8 @@ footer.bottom { padding: 72px 0 120px; }
           <div>
             <div class="zt">Ibonarium — повне сімейство</div>
             <div class="zs">
-              14 &times; TTF (Thin→Black + курсиви) · README · зразки-постери ·
-              альтернативи · лігатури · v3.0
+              16 &times; TTF (Thin→Black + курсиви) · README · інструкція ·
+              повна українська абетка · v3.0
             </div>
           </div>
           <a class="btn" href="downloads/Ibonarium_Font_v3.zip" download>Завантажити ZIP</a>
@@ -674,7 +674,7 @@ footer.bottom { padding: 72px 0 120px; }
   applyTheme();
 
   /* ---------- біжучий рядок ---------- */
-  var MQ_LINE = "IBONARIUM · МІСТО МАЄ ПАМ'ЯТЬ · ПРЯМО З АНДЕГРАУНДУ · 7 ВАГ + КУРСИВ · ";
+  var MQ_LINE = "IBONARIUM · МІСТО МАЄ ПАМ'ЯТЬ · ПРЯМО З АНДЕГРАУНДУ · 8 ВАГ + КУРСИВ · ";
   document.getElementById("mq1").textContent = MQ_LINE.repeat(3);
   document.getElementById("mq2").textContent = MQ_LINE.repeat(3);
 
@@ -805,7 +805,7 @@ footer.bottom { padding: 72px 0 120px; }
   itRow.className = "weight-row";
   itRow.innerHTML =
     '<div class="w-sample" style="font-style:italic;font-weight:400">Місто має пам\'ять</div>' +
-    '<span class="w-tag">Italic — справжній курсивний рисунок</span>' +
+    '<span class="w-tag">Italic — курсивний рисунок, нахил 11.5°</span>' +
     '<a class="w-dl" href="fonts/Ibonarium-Regular-Italic.ttf" download>TTF ↓</a>';
   weightsBox.appendChild(itRow);
 
@@ -858,16 +858,16 @@ footer.bottom { padding: 72px 0 120px; }
   });
   pgApply();
 
-  /* ---------- фічери: перемикач альтернативних форм (ss01) ---------- */
-  var ssToggle = document.getElementById("ssToggle");
+  /* ---------- перемикач прямого/курсивного ---------- */
+  var itToggle = document.getElementById("itToggle");
   var featSample = document.getElementById("featSample");
-  if (ssToggle && featSample) {
-    ssToggle.addEventListener("click", function () {
+  if (itToggle && featSample) {
+    itToggle.addEventListener("click", function () {
       var on = featSample.classList.toggle("on");
-      ssToggle.classList.toggle("active", on);
-      ssToggle.textContent = on ? "Альтернативи: увімкнено" : "Альтернативи: вимкнено";
+      itToggle.classList.toggle("active", on);
+      itToggle.textContent = on ? "Курсив: увімкнено" : "Курсив: вимкнено";
     });
-    ssToggle.classList.remove("active");
+    itToggle.classList.remove("active");
   }
 
   /* ---------- поява при скролі ---------- */
