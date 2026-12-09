@@ -92,9 +92,9 @@ ibonarium/
 ├── index.html                    специмен-сторінка (GitHub Pages)
 ├── fonts/                        14 × Ibonarium-*.ttf
 ├── downloads/
-│   └── Ibonarium_Font_v2.zip     повне сімейство одним архівом
+│   └── Ibonarium_Font_v3.zip     повне сімейство одним архівом
 └── README.md
 ```
 
 ---
-© 2026 Ibonarium Project Authors · IBONARIUM · TYPEFACE SYSTEM · v2.0
+© 2026 Ibonarium Project Authors · IBONARIUM · TYPEFACE SYSTEM · v3.0
